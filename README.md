@@ -1,75 +1,51 @@
-# 🎮 BloodLost – Python Pygame Project
+# BloodLost
 
-BloodLost is a simple 2D game developed in Python using the [Pygame](https://www.pygame.org/) library.  
-It features player movement, animated enemies, obstacles, scoring, and sound effects.
+A 2D action game set in Dracula's castle, written in Python with [Pygame](https://www.pygame.org/) and no game engine. Fight your way through five stages of bats, zombies, knights, owls and panthers, then face Dracula.
 
----
+Play it on [itch.io](https://kaluhnat.itch.io).
 
-## 👥 Team Members
+## Features
 
-- **Kauã Segabinazzi**
+- **Combat:** a whip attack with per-frame hitboxes and thrown knives. Jumping over an enemy scores 50 points, killing one scores 20.
+- **Lives:** three hearts, with invulnerability frames after a hit, plus screen shake and a hit flash.
+- **Stages:** five stages unlock as the score grows (Castle Entrance, Dark Corridors, Ancient Library, Vampire's Chamber, Dracula's Lair), each with its own background and on-screen announcement.
+- **Boss fight:** at 800 points Dracula appears. The fight runs on a state machine (entrance, fighting, defeat), with fireball attacks and a health bar. Defeating him is worth 1,000 points.
+- **Accessibility:** colour-vision modes for protanomaly, deuteranomaly and tritanomaly, using recoloured sprite sets. The game asks for the mode on first launch.
+- **Localisation:** every menu and message in English and Portuguese.
+- **Persistence:** the chosen language, colour mode and best score are saved to JSON.
 
-## 🛠️ Requirements & Installation
+## Controls
 
-### 1. Install Python
+| Action | Keys |
+| --- | --- |
+| Move | A / D or ← / → |
+| Jump | Space, W or ↑ (or click the player) |
+| Whip attack | Q |
+| Throw knife | E |
+| Back to menu | Esc |
+| Menus | W / S or ↑ / ↓ to move, Enter to select, ← / → to change a setting |
 
-If you don't have Python installed:
+## Running the game
 
-- Download Python 3.7 or higher from the official site:  
-  https://www.python.org/downloads/
-- During installation, **make sure to check “Add Python to PATH”**.
-
-Verify installation by running in your terminal:
-
-```bash
-python --version
-```
-
-### 2. Install Pygame
-
-Install Pygame using pip:
+Requires Python 3.7 or newer.
 
 ```bash
 pip install pygame
-```
-
----
-
-## 🚀 Running the Game
-
-1. Clone or download this repository.  
-2. Navigate to the project folder in your terminal.  
-3. Run the game:
-
-```bash
 python main.py
 ```
 
----
+## Code structure
 
-## 🎮 Controls
+All game code lives in `main.py`, organised in classes:
 
-- **Spacebar** or **Mouse click on the player**: Jump  
-- **Close window**: Exit game
+| Class | Responsibility |
+| --- | --- |
+| `BloodLostGame` | Game loop, screen states (menu, settings, high scores, game, game over, victory) and event handling |
+| `PlayerAttackSystem`, `WhipAttack`, `KnifeProjectile` | Player combat and hitboxes |
+| `BossManager`, `DraculaBattle` | Boss trigger and the boss state machine |
+| `PhaseManager` | Stage progression by score |
+| `LifeManager` | Hearts and damage |
+| `ResourceManager`, `AnimationManager` | Loading sprites, sounds and fonts; frame animation |
+| `LanguageManager`, `HighscoreManager` | Localisation, colour mode and saved data |
 
----
-
-## 📁 Project Structure
-
-- `main.py` – main game script.  
-- `sprites/` – folder containing game images and animations.  
-- `music/` – folder with background music and sound effects.  
-- `fonts/` – custom font used for in-game text.
-
----
-
-## ⚙️ Features
-
-- Animated player and enemies with frame-based animation.  
-- Player movement with gravity and jumping mechanics.  
-- Randomly spawning obstacles/enemies.  
-- Real-time score tracking based on gameplay duration.  
-- Background music and game over sounds.  
-- Start screen and game over screen with instructions and score display.
-
----
+Assets are in `sprites/`, `music/` and `fonts/`.
