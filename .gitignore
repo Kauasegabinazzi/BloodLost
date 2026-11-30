@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+.vscode/
+.idea/
+highscore.json
+language_settings.json
+save.json

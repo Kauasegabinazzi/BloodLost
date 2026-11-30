@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Smoke test (headless)
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: python -c "from bloodlost.game import Game; g = Game(); [g.scene.update() or g.scene.draw(g.screen) for _ in range(30)]; print('ok')"
+      - run: python build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BloodLost-${{ runner.os }}
+          path: dist/BloodLost
