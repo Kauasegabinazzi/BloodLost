@@ -4,6 +4,8 @@ A 2D action game set in Dracula's castle, written in Python with [pygame-ce](htt
 
 Play it on [itch.io](https://kaluhnat.itch.io/bloodlost).
 
+![Fighting through Stage 2, Dark Corridors](docs/media/stage.gif)
+
 ## Features
 
 - **Combat:** a whip with per-frame hitboxes and thrown knives. Stomping an enemy scores 50 points and destroying one scores 20. Knights take two knife hits.
@@ -14,6 +16,8 @@ Play it on [itch.io](https://kaluhnat.itch.io/bloodlost).
 - **Accessibility:** colour-vision modes for protanomaly, deuteranomaly and tritanomaly, with a sprite preview. Gamepad support.
 - **Localisation:** every screen in English and Portuguese.
 - **Persistence:** settings, best score and stats are saved in the user's data folder.
+
+![The Dracula boss fight](docs/media/dracula.gif)
 
 ## Controls
 
