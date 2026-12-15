@@ -4,6 +4,8 @@ A 2D action game set in Dracula's castle, written in Python with [pygame-ce](htt
 
 Play it on [itch.io](https://kaluhnat.itch.io/bloodlost).
 
+> **Fan game.** BloodLost is a free, non-commercial fan game inspired by Konami's Castlevania series. Its sprites, backgrounds and music come from Castlevania games and are © Konami. It is not affiliated with or endorsed by Konami.
+
 ![Fighting through Stage 2, Dark Corridors](docs/media/stage.gif)
 
 ## Features
@@ -82,3 +84,12 @@ bloodlost/
 Each screen is a `Scene` with `on_press(actions)`, `update()` and `draw(surface)`. `Game.change_scene()` switches between them. Gameplay balance (speeds, spawn rates, points, boss HP) is set in `config.py`.
 
 Assets are in `sprites/`, `music/` and `fonts/`.
+
+## Credits
+
+BloodLost is a non-commercial fan game, made to study game programming. The code is original; the art and music are not.
+
+- **Sprites, backgrounds and music:** from the Castlevania series, © Konami. All rights to these assets belong to Konami.
+- **Font:** Pixeltype.
+
+BloodLost is not affiliated with or endorsed by Konami. If you hold rights to any of these assets and want them removed, please open an issue.
